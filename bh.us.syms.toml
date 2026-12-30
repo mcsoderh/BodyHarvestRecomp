@@ -2794,7 +2794,7 @@ functions = [
 name = ".overlay_level_america"
 rom = 0x00254410
 vram = 0x802D4CD0
-size = 0xCCF0
+size = 0xC160
 
 functions = [
     { name = "func_802D4CD0_254410", vram = 0x802D4CD0, size = 0x104 },

@@ -8,3 +8,34 @@ rom_file_path = "bh.us.z64"
 output_func_path = "RecompiledFuncs"
 
 [patches]
+
+# The original code uses uninitialized pointers in these two places. They hold leftover
+# values that are out of range here, which crashed the game when entering a building.
+
+# func_800105F0 loads a 4 byte value through the pointer and returns it. Load it onto the stack instead.
+# lw $a0, 0x28($sp) -> addiu $a0, $sp, 0x28
+[[patches.instruction]]
+func = "func_800105F0_111F0"
+vram = 0x80010640
+value = 0x27A40028
+
+# lw $v0, 0x0($t7) -> or $v0, $t7, $zero
+[[patches.instruction]]
+func = "func_800105F0_111F0"
+vram = 0x8001075C
+value = 0x01E01025
+
+# func_800881C0 reads the previous particle before there is one. The result is overwritten before use.
+# lbu $t8, 0x9($s3) -> addu $t8, $zero, $zero
+[[patches.instruction]]
+func = "func_800881C0_170280"
+vram = 0x80088374
+value = 0x0000C021
+
+# func_8009E994 keeps drawing the target health bar after it has slid out, parked left of the 4:3
+# screen where widescreen shows it. Only draw it while the slide position is above zero.
+# c.le.d $f16, $f0 -> c.lt.d $f16, $f0
+[[patches.instruction]]
+func = "func_8009E994_AD944"
+vram = 0x8009EBB4
+value = 0x4620803C
