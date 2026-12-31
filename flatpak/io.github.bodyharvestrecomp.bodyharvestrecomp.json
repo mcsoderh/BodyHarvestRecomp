@@ -22,11 +22,11 @@
       "buildsystem": "simple",
       "build-commands": [
         "cmake -P cmake/apply_dep_patches.cmake",
-        "cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang -DCMAKE_MAKE_PROGRAM=ninja -G Ninja -S lib/N64ModernRuntime/N64Recomp -B build-tools",
+        "cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_CXX_STDLIB_MODULES_JSON=/usr/lib/x86_64-linux-gnu/libstdc++.modules.json -G Ninja -S lib/N64ModernRuntime/N64Recomp -B build-tools",
         "cmake --build build-tools --config Release --target N64RecompCLI RSPRecomp --parallel",
         "./build-tools/N64Recomp bh.us.toml",
         "./build-tools/RSPRecomp aspMain.toml",
-        "cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang -DCMAKE_MAKE_PROGRAM=ninja -DPATCHES_C_COMPILER=clang -DPATCHES_LD=ld.lld -DRECOMP_FLATPAK=ON -G Ninja -S . -B cmake-build",
+        "cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_CXX_STDLIB_MODULES_JSON=/usr/lib/x86_64-linux-gnu/libstdc++.modules.json -DPATCHES_C_COMPILER=clang -DPATCHES_LD=ld.lld -DRECOMP_FLATPAK=ON -G Ninja -S . -B cmake-build",
         "cmake --build cmake-build --config Release --target BodyHarvestRecompiled --parallel",
         "mkdir -p /app/bin",
         "cp cmake-build/BodyHarvestRecompiled /app/bin/BodyHarvestRecompiled",
